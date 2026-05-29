@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unbeaten, Unlucky, Underestimated | Scotland at the World Cup</title>
+<meta name="description" content="Scotland didn't fail at eight World Cups. They were eliminated at eight World Cups. That is a different thing entirely.">
+
+<!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scotlandworldcup.theunanswered.co.uk/">
+<meta property="og:title" content="Unbeaten, Unlucky, Underestimated">
+<meta property="og:description" content="Scotland didn't fail at eight World Cups. They were eliminated. Eight campaigns re-examined through Elo data.">
+<meta property="og:image" content="https://scotlandworldcup.theunanswered.co.uk/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="The Unanswered">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@theunanswered">
+<meta name="twitter:title" content="Unbeaten, Unlucky, Underestimated">
+<meta name="twitter:description" content="Scotland didn't fail at eight World Cups. They were eliminated at eight World Cups. That is a different thing entirely.">
+<meta name="twitter:image" content="https://scotlandworldcup.theunanswered.co.uk/share.png">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://scotlandworldcup.theunanswered.co.uk/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* =============================================
+     TOKENS
+  ============================================= */
+  :root {
+    --bg:           #f7f8fa;
+    --bg-card:      #eef0f5;
+    --bg-panel:     #e8ecf4;
+    --ink:          #0d1b2e;
+    --ink-muted:    #3a5070;
+    --ink-faint:    #8a9db5;
+    --rule:         #cdd4e0;
+    --saltire:      #003078;
+    --saltire-mid:  #1a4a8a;
+    --saltire-lt:   #e0e8f5;
+    --green:        #1a6b35;
+    --crimson:      #9b1c1c;
+    --mono:         'JetBrains Mono', monospace;
+    --serif:        'Source Serif 4', Georgia, serif;
+    --display:      'Playfair Display', Georgia, serif;
+    --content-max:  1100px;
+    --prose-max:    680px;
+    --gutter:       clamp(1rem, 5vw, 2rem);
+    --panel-w:      300px;
+    --rankings-w:   360px;
+  }
+
+  /* =============================================
+     RESET & BASE
+  ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: clamp(15px, 1.8vw, 18px);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px;
+  }
+
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--saltire); }
+
+  /* =============================================
+     HEADER
+  ============================================= */
+  .site-header {
+    background: var(--saltire);
+    padding: 0.85rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+
+  .site-logo {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-logo span { color: #fff; }
+
+  .site-nav {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* Share button in header — mobile-visible */
+  .header-share-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .header-share-btn:hover { background: rgba(255,255,255,0.2); }
+  .header-share-btn svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 2; }
+
+  /* =============================================
+     HERO
+  ============================================= */
+  .hero {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-saltire {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.035;
+    pointer-events: none;
+    width: min(400px, 80vw);
+    height: min(400px, 80vw);
+  }
+
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: clamp(0.52rem, 1.5vw, 0.62rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--saltire);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 9vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--saltire);
+  }
+
+  .hero-sub {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+    color: var(--ink-muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.5;
+  }
+
+  .hero-rule {
+    width: 50px;
+    height: 2px;
+    background: var(--saltire);
+    margin: 0 auto 2rem;
+  }
+
+  .hero-byline {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    display: inline-block;
+  }
+
+  /* Share strip beneath hero */
+  .hero-share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-share-label {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-right: 0.25rem;
+  }
+
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .share-btn:hover {
+    border-color: var(--saltire);
+    color: var(--saltire);
+    background: var(--saltire-lt);
+  }
+  .share-btn svg {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+  }
+  .share-btn.copy-btn.copied {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(26,107,53,0.07);
+  }
+
+  /* =============================================
+     DROP CAP
+  ============================================= */
+  .drop-cap::first-letter {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(4rem, 8vw, 5.5rem);
+    line-height: 0.75;
+    float: left;
+    margin-right: 0.1em;
+    margin-top: 0.12em;
+    color: var(--saltire);
+  }
+
+  /* =============================================
+     LAYOUT CONTAINERS
+  ============================================= */
+  .content-wrapper {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .intro-section {
+    max-width: var(--prose-max);
+    margin: 0 auto clamp(3rem, 7vw, 5rem);
+    padding: 0 var(--gutter);
+  }
+
+  .intro-section p {
+    margin-bottom: 1.5em;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+  }
+
+  /* =============================================
+     CAMPAIGN SECTIONS
+  ============================================= */
+  .campaign {
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+    padding-top: clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 6rem;
+  }
+
+  .campaign-header {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .campaign-label {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saltire);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Campaign anchor share link */
+  .campaign-anchor-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.1rem 0.3rem;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  .campaign-anchor-btn svg { width: 10px; height: 10px; }
+  .campaign:hover .campaign-anchor-btn,
+  .campaign-anchor-btn:focus { opacity: 1; }
+  .campaign-anchor-btn:hover { color: var(--saltire); }
+  .campaign-anchor-btn.copied { color: var(--green); opacity: 1; }
+
+  /* Always visible on touch devices */
+  @media (hover: none) {
+    .campaign-anchor-btn { opacity: 0.35; }
+  }
+
+  .campaign-title {
+    font-family: var(--display);
+    font-size: clamp(1.55rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .campaign-subtitle {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    line-height: 1.4;
+  }
+
+  /* Two-column: prose + sticky panel */
+  .campaign-body {
+    display: grid;
+    grid-template-columns: 1fr var(--panel-w);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .campaign-prose p {
+    margin-bottom: 1.4em;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.82;
+  }
+
+  .campaign-prose .pullquote {
+    border-left: 3px solid var(--saltire);
+    padding-left: 1.25rem;
+    margin: 1.75rem 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* =============================================
+     DATA PANELS
+  ============================================= */
+  .data-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--rule);
+    padding: 1.25rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .panel-label {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--saltire);
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .panel-section { margin-bottom: 1.25rem; }
+
+  .panel-section-title {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.65rem;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.63rem;
+  }
+
+  .data-table th {
+    text-align: left;
+    color: var(--ink-faint);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 0.35rem 0.45rem 0;
+    font-size: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .data-table td {
+    padding: 0.38rem 0.35rem 0.38rem 0;
+    color: var(--ink-muted);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    vertical-align: top;
+    font-size: 0.63rem;
+  }
+
+  .data-table td:first-child { color: var(--ink); }
+
+  .data-table tr.scotland-row td {
+    color: var(--saltire);
+    font-weight: 600;
+  }
+
+  .data-table .pos-delta  { color: var(--green); }
+  .data-table .neg-delta  { color: var(--crimson); }
+  .data-table .neut-delta { color: var(--ink-muted); }
+
+  .verdict-chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.55rem;
+    margin-top: 0.9rem;
+  }
+  .verdict-chip.over         { background: rgba(26,107,53,0.09);  color: var(--green);   border: 1px solid rgba(26,107,53,0.3); }
+  .verdict-chip.under        { background: rgba(0,48,120,0.07);   color: var(--saltire); border: 1px solid rgba(0,48,120,0.22); }
+  .verdict-chip.neutral      { background: rgba(0,48,120,0.05);   color: var(--saltire); border: 1px solid rgba(0,48,120,0.18); }
+  .verdict-chip.strong-under { background: rgba(155,28,28,0.08);  color: var(--crimson); border: 1px solid rgba(155,28,28,0.3); }
+
+  .key-finding {
+    background: rgba(0,48,120,0.04);
+    border-left: 2px solid var(--saltire);
+    padding: 0.7rem 0.9rem;
+    margin-top: 0.9rem;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .key-finding strong {
+    color: var(--saltire);
+    display: block;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.5rem;
+  }
+
+  /* =============================================
+     INTERLUDES
+  ============================================= */
+  .interlude {
+    max-width: var(--prose-max);
+    margin: 0 auto clamp(3rem, 7vw, 5rem);
+    padding: clamp(2rem, 5vw, 3rem) var(--gutter);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .interlude p {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .interlude strong {
+    color: var(--saltire);
+    font-style: normal;
+  }
+
+  /* =============================================
+     SECTION RULE
+  ============================================= */
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: clamp(2.5rem, 6vw, 4rem) auto;
+    max-width: var(--prose-max);
+    padding: 0 var(--gutter);
+    scroll-margin-top: 5.5rem;
+  }
+  .section-rule::before, .section-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .section-rule span {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  /* =============================================
+     FINALE (2026)
+  ============================================= */
+  .finale {
+    max-width: var(--content-max);
+    margin: 0 auto clamp(4rem, 8vw, 6rem);
+    padding: 0 var(--gutter);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .finale-header {
+    text-align: center;
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .finale-grid {
+    display: grid;
+    grid-template-columns: 1fr var(--rankings-w);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .finale-prose p {
+    margin-bottom: 1.4em;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.82;
+  }
+
+  .finale-prose .pullquote {
+    border-left: 3px solid var(--saltire);
+    padding-left: 1.25rem;
+    margin: 1.75rem 0;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .rankings-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--rule);
+    padding: 1.25rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .rankings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.63rem;
+  }
+  .rankings-table th {
+    text-align: left;
+    color: var(--ink-faint);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 0.35rem 0.45rem 0;
+    font-size: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rankings-table td {
+    padding: 0.42rem 0.35rem 0.42rem 0;
+    color: var(--ink-muted);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.63rem;
+  }
+  .rankings-table tr.scotland-row td {
+    color: var(--saltire);
+    background: rgba(0,48,120,0.055);
+    font-weight: 600;
+  }
+  .rankings-table tr.cutoff-row td {
+    color: var(--crimson);
+    border-top: 1px dashed rgba(155,28,28,0.35);
+  }
+  .rankings-table tr.cutoff-row td:first-child::before {
+    content: "cutoff ";
+    color: var(--ink-faint);
+    font-size: 0.48rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .rankings-table tr.eliminated-row td { color: var(--ink-faint); }
+
+  .rank-num { color: var(--ink-faint); margin-right: 0.25rem; }
+
+  /* =============================================
+     CODA
+  ============================================= */
+  .coda {
+    max-width: var(--prose-max);
+    margin: 0 auto clamp(4rem, 10vw, 8rem);
+    padding: 0 var(--gutter);
+    text-align: center;
+  }
+
+  .coda p {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 1.5em;
+  }
+
+  .coda .final-line {
+    font-family: var(--display);
+    font-weight: 700;
+    font-style: normal;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    color: var(--saltire);
+  }
+
+  /* Share strip at base of coda */
+  .coda-share {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .coda-share-label {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding: clamp(1.25rem, 3vw, 2rem) var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .site-footer p {
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+
+  .site-footer a {
+    color: var(--saltire);
+    text-decoration: none;
+  }
+
+  /* =============================================
+     YEAR NAVIGATION
+  ============================================= */
+  .year-nav {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 2.8rem; /* sits just below the header */
+    z-index: 190;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .year-nav::-webkit-scrollbar { display: none; }
+
+  .year-nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 var(--gutter);
+    min-width: max-content;
+  }
+
+  .year-nav a {
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-decoration: none;
+    padding: 0.65rem 0.8rem;
+    display: block;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .year-nav a:hover {
+    color: var(--saltire);
+    border-bottom-color: var(--saltire);
+  }
+  .year-nav a.active {
+    color: var(--saltire);
+    border-bottom-color: var(--saltire);
+    font-weight: 500;
+  }
+  .year-nav-divider {
+    color: var(--rule);
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    padding: 0 0.1rem;
+    user-select: none;
+  }
+
+  /* Nudge header top offset on small screens where header is shorter */
+  @media (max-width: 700px) {
+    .year-nav { top: 2.65rem; }
+  }
+
+  /* =============================================
+     AUTHOR BLOCK
+  ============================================= */
+  .author-block {
+    max-width: var(--prose-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  .author-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--saltire);
+    margin-bottom: 0;
+  }
+
+  .author-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--saltire);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .author-text { flex: 1; min-width: 0; }
+
+  .author-label {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--saltire);
+    margin-bottom: 0.35rem;
+  }
+
+  .author-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .author-name a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .author-name a:hover {
+    color: var(--saltire);
+    border-color: var(--saltire);
+  }
+
+  .author-bio {
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-muted);
+  }
+
+  .author-bio a {
+    color: var(--saltire);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,48,120,0.25);
+    transition: border-color 0.15s;
+  }
+  .author-bio a:hover { border-color: var(--saltire); }
+
+  @media (max-width: 480px) {
+    .author-inner { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+    .author-avatar { width: 44px; height: 44px; font-size: 1rem; }
+  }
+
+  /* =============================================
+     SHARE TOAST
+  ============================================= */
+  .share-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4rem);
+    background: var(--saltire);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    z-index: 9998;
+    white-space: nowrap;
+  }
+  .share-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* =============================================
+     ANIMATIONS
+  ============================================= */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero         { animation: fadeIn 0.8s ease both; }
+  .intro-section { animation: fadeIn 0.8s 0.15s ease both; }
+
+  /* =============================================
+     RESPONSIVE — TABLET (< 900px)
+  ============================================= */
+  @media (max-width: 900px) {
+    :root {
+      --panel-w: 260px;
+      --rankings-w: 280px;
+    }
+  }
+
+  /* =============================================
+     RESPONSIVE — MOBILE (< 700px)
+  ============================================= */
+  @media (max-width: 700px) {
+
+    /* Stack prose and panel vertically */
+    .campaign-body,
+    .finale-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Panel comes AFTER prose on mobile; reorder so data sits below story */
+    .data-panel,
+    .rankings-panel {
+      position: static;
+      /* Allow horizontal scroll on narrow tables without blowing layout */
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Tables inside panels scroll if too wide */
+    .data-table,
+    .rankings-table {
+      min-width: 280px;
+    }
+
+    /* Smaller drop cap on very small screens */
+    .drop-cap::first-letter {
+      font-size: 3.5rem;
+    }
+
+    /* Pull-quotes tighter on mobile */
+    .campaign-prose .pullquote,
+    .finale-prose .pullquote {
+      font-size: 1rem;
+      padding-left: 1rem;
+    }
+
+    /* Nav text hidden on very small screens, logo stays */
+    .site-nav { display: none; }
+
+    /* Hero share buttons stack gracefully */
+    .hero-share { gap: 0.5rem; }
+
+    /* Footer stacks */
+    .site-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    /* Tighter section margins */
+    .campaign { scroll-margin-top: 5.5rem; }
+
+    /* Campaign title slightly smaller */
+    .campaign-title {
+      font-size: clamp(1.4rem, 6vw, 1.8rem);
+    }
+
+    /* Interlude font scales down */
+    .interlude p { font-size: clamp(1rem, 4vw, 1.3rem); }
+  }
+
+  /* =============================================
+     RESPONSIVE — VERY SMALL (< 400px)
+  ============================================= */
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 2.1rem; }
+    .share-btn { font-size: 0.5rem; padding: 0.35rem 0.65rem; }
+    .hero-share-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="https://www.theunanswered.co.uk" class="site-logo">The <span>Unanswered</span></a>
+  <nav class="site-nav">Scotland / World Cup / 1954&ndash;2026</nav>
+  <button class="header-share-btn" onclick="triggerShare()">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    Share
+  </button>
+</header>
+
+<!-- YEAR NAVIGATION -->
+<nav class="year-nav" aria-label="Jump to campaign">
+  <div class="year-nav-inner">
+    <a href="#1954">1954</a><span class="year-nav-divider">·</span>
+    <a href="#1958">1958</a><span class="year-nav-divider">·</span>
+    <a href="#1974">1974</a><span class="year-nav-divider">·</span>
+    <a href="#1978">1978</a><span class="year-nav-divider">·</span>
+    <a href="#1982">1982</a><span class="year-nav-divider">·</span>
+    <a href="#1986">1986</a><span class="year-nav-divider">·</span>
+    <a href="#1990">1990</a><span class="year-nav-divider">·</span>
+    <a href="#1998">1998</a><span class="year-nav-divider">·</span>
+    <a href="#2026">2026 &rarr;</a>
+  </div>
+</nav>
+<div class="hero">
+  <svg class="hero-saltire" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="0" y1="0" x2="200" y2="200" stroke="#003078" stroke-width="28"/>
+    <line x1="200" y1="0" x2="0" y2="200" stroke="#003078" stroke-width="28"/>
+  </svg>
+  <p class="hero-kicker">A sandbox project &nbsp;&middot;&nbsp; <a href="https://www.theunanswered.co.uk" style="color:var(--saltire);text-decoration:none;border-bottom:1px solid rgba(0,48,120,0.3);">The Unanswered</a></p>
+  <h1>Unbeaten,<br><em>Unlucky,</em><br>Underestimated</h1>
+  <p class="hero-sub">Scotland didn't fail at eight World Cups. They were eliminated at eight World Cups. That is a different thing entirely.</p>
+  <div class="hero-rule"></div>
+  <span class="hero-byline">Eight campaigns &nbsp;&middot;&nbsp; Seventy-two years &nbsp;&middot;&nbsp; One unfinished story</span>
+
+  <div class="hero-share">
+    <span class="hero-share-label">Share</span>
+    <button class="share-btn copy-btn" onclick="copyLink(this)" title="Copy link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      Copy link
+    </button>
+    <a class="share-btn" id="tw-share-hero" href="#" onclick="shareTwitter(event)" title="Share on X / Twitter">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.836L1.254 2.25H8.08l4.259 5.63 5.905-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Post
+    </a>
+    <a class="share-btn" id="wa-share-hero" href="#" onclick="shareWhatsApp(event)" title="Share on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <p class="drop-cap">There is a particular kind of Scottish story, and you will know it by its shape. It begins with hope, accelerates through incident, encounters the world at its worst possible moment, and concludes somewhere between a shrug and a dirge. It is not a tragedy. Tragedy implies grandeur. This is something more intimate: the recurring suspicion that the universe has read the script and decided to improvise.</p>
+
+  <p>Eight times Scotland qualified for a World Cup. Eight times they came home early. The statistic sits in the national memory like a stone in a shoe, dull and constant and impossible to ignore, and it has calcified, over the decades, into a shorthand for failure. But statistics are not stories. They are the shapes left behind when stories have finished happening, and the shapes here, when you look at them properly, tell something rather different from the tale the Scottish football establishment has been flogging for seventy years.</p>
+
+  <p>What follows is an attempt to tell that different tale. It uses numbers, because numbers don't lie even when they inconvenience you. It uses anecdotes, because history without texture is just a ledger. And it moves chronologically through all eight campaigns, from the farce of Basle in 1954 to the quiet devastation of Saint-Etienne in 1998, in search of an honest account. Not a consoling one. Not a triumphalist one. An honest one.</p>
+
+  <p>The methodology is straightforward. Before each group game, both teams had an Elo rating reflecting their historical form and results. From those ratings we can calculate the expected outcome of each match and therefore the expected points each team should accumulate across a group. The difference between expected and actual tells you whether a team punched above their weight, performed to level, or underachieved. One note on consistency: tournaments before 1994 awarded two points for a win rather than three, so all pre-1994 figures here use that original 2/1/0 system rather than the modern 3/1/0, ensuring the comparisons across eras are measuring the same thing. It doesn't excuse bad football. It contextualises it. There is a difference between those two things, and Scotland's history depends on understanding it.</p>
+</section>
+
+<div class="section-rule"><span>1954</span></div>
+
+<!-- 1954 -->
+<div class="content-wrapper">
+<section class="campaign" id="1954">
+  <div class="campaign-header">
+    <p class="campaign-label">1954 &nbsp;/&nbsp; Switzerland
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1954', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Men Who Brought Their Wives</h2>
+    <p class="campaign-subtitle">Basle and Zurich. Thirteen players, a resigned manager, and the reigning world champions.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>Let us begin at the beginning, which is to say let us begin with an act of administrative incompetence so thorough, so complete in its indifference to the actual purpose of attending a football tournament, that it remains, seventy years on, a kind of dark comedy that resists improvement in the retelling.</p>
+
+      <p>Scotland qualified for their first World Cup in Switzerland in 1954. FIFA permitted each squad to consist of twenty-two players. The Scottish Football Association, in the manner of a committee that has been handed the instructions for a self-assembly wardrobe and decided they look complicated, sent thirteen. Thirteen men to play two group games, in the summer heat of Switzerland, against Austria and Uruguay, the latter being the reigning world champions. The dignitaries of the SFA, meanwhile, had brought their wives, because a World Cup is, after all, a wonderful opportunity to see Switzerland in June, and the football is really just a backdrop to the occasion.</p>
+
+      <p>Andy Beattie was the manager. He resigned before the second game, citing his inability to actually manage the squad in any meaningful sense, which was fair enough in the circumstances, if somewhat belated. Tommy Docherty, who played in both matches and later became the most quotable man in Scottish football, recalled that the squad were "knackered by the end of the anthems" in their heavy wool shirts and over-the-knee shorts in the Basle sunshine, while Uruguay appeared in lightweight kit designed for South American humidity, as though they had thought ahead.</p>
+
+      <p>The data, to its credit, is not brutal here. Scotland's Elo rating of 1600 made them the weakest team in a group that included Uruguay at 1980 and Austria at 1870. The expected points return was 0.77. They got zero. The delta is minus 0.77, which is a marginal underperformance in a group where they had no business expecting anything at all.</p>
+
+      <div class="pullquote">"The reigning world champions beat Scotland 7-0. In the context of the tournament, this was not an upset. It was, in the most literal sense, the expected result."</div>
+
+      <p>Uruguay beat Scotland 7-0. Austria beat Scotland 1-0. The squad went home having scored nothing and conceded eight. The SFA held a debrief. There is no record of the wives being consulted, though their experience of Switzerland was presumably more enjoyable.</p>
+
+      <p>There is no great injustice to locate in 1954. Scotland were not equipped, literally or figuratively, for the occasion. The group was brutal, the preparation catastrophic, the ambition of those who organised the trip directed elsewhere. The data exonerates nobody. But it does confirm that what happened in Switzerland was not a sign of a football nation failing. It was a sign of a football administration that had not yet understood what it meant to participate.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1954 &nbsp;/ Group &nbsp;3 &nbsp;/ Switzerland</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Uruguay</td><td>2</td><td>2</td><td>0</td><td>0</td><td>4</td></tr>
+            <tr><td>Austria</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td></tr>
+            <tr><td>Czechoslovakia</td><td>2</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Uruguay</td><td>1980</td><td>3.23</td><td>4</td><td class="pos-delta">+0.77</td></tr>
+            <tr><td>Austria</td><td>1870</td><td>2.57</td><td>2</td><td class="neut-delta">-0.57</td></tr>
+            <tr><td>Czechoslovakia</td><td>1700</td><td>1.43</td><td>1</td><td class="neut-delta">-0.43</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1600</td><td>0.77</td><td>0</td><td class="neg-delta">-0.77</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip neutral">As Expected</span>
+
+      <div class="key-finding">
+        <strong>Context</strong>
+        SFA sent 13 players (FIFA allowed 22). Manager resigned before game 2. Scotland wore heavy wool shirts in Swiss summer heat. Uruguay wore lightweight kit.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div class="section-rule"><span>1958</span></div>
+
+<!-- 1958 -->
+<div class="content-wrapper">
+<section class="campaign" id="1958">
+  <div class="campaign-header">
+    <p class="campaign-label">1958 &nbsp;/&nbsp; Sweden
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1958', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Tournament Without a Manager</h2>
+    <p class="campaign-subtitle">Munich. Malmo. Orebro. The only honest failure in the data.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>In February 1958, four months before the World Cup in Sweden, the plane carrying Manchester United home from a European Cup tie in Belgrade crashed on the runway at Munich airport. Twenty-three people died. Matt Busby, who had been appointed to manage Scotland at the tournament, survived, but only barely, and only after weeks in which survival itself was in question. He would be in hospital until the spring.</p>
+
+      <p>Scotland went to Sweden without their manager. Dawson Walker, a selector, stood in. The word "stood" is doing heavy lifting in that sentence; Walker was not a tactician, not a motivator, not a man who had signed on to lead a national team through a World Cup. He was a committee man asked to do something committees are not designed for. The results reflected this.</p>
+
+      <p>And yet this is where the data becomes uncomfortable, because 1958 is the one campaign where the numbers offer Scotland no shelter at all. The group contained France and Yugoslavia, both ranked in the 1820s, and Paraguay at 1640. Scotland came in at 1710, which made them the third-strongest team in a group that was genuinely competitive but not impossible. The expected points return was 2.65. Scotland got one point, drawing Yugoslavia before losing to Paraguay and France. The delta is minus 1.65, which is a strong underperformance, and the data is not inclined to construct excuses for it.</p>
+
+      <div class="pullquote">"Paraguay, the team Scotland lost to in their second game, had an Elo rating 70 points lower than Scotland's own. There is no flattering way to read that sentence."</div>
+
+      <p>Scotland finished bottom of the group, behind Paraguay. They scored three goals and conceded six. The tragedy of Munich was real and its shadow over the campaign was genuine, but it is a measure of intellectual honesty to note that the underlying quality of the squad was sufficient to have done considerably better, and did not. Some losses are systemic. Some losses are circumstantial. Some losses are just bad football. Scotland in Sweden, with all the compassion one owes to genuine tragedy, managed to produce the latter.</p>
+
+      <p>1958 is the aberration in the data. It is the campaign where Scotland were expected to compete and did not, where the margin between potential and performance was largest, where the numbers decline to offer the kind of contextual comfort they offer elsewhere. The data is many things, but it is not dishonest. Scotland underperformed at the 1958 World Cup. That is the honest account, and honest accounts are the whole point.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1958 &nbsp;/ Group &nbsp;3 &nbsp;/ Sweden</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>France</td><td>3</td><td>2</td><td>0</td><td>1</td><td>4</td></tr>
+            <tr><td>Yugoslavia</td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td></tr>
+            <tr><td>Paraguay</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>France</td><td>1830</td><td>3.82</td><td>4</td><td class="neut-delta">+0.18</td></tr>
+            <tr><td>Yugoslavia</td><td>1820</td><td>3.75</td><td>4</td><td class="neut-delta">+0.25</td></tr>
+            <tr><td>Paraguay</td><td>1640</td><td>1.78</td><td>3</td><td class="pos-delta">+1.22</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1710</td><td>2.65</td><td>1</td><td class="neg-delta">-1.65</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip strong-under">Strong Underperform</span>
+
+      <div class="key-finding">
+        <strong>Context</strong>
+        Matt Busby injured at Munich (Feb 1958), four months before the tournament. Dawson Walker deputised as manager. Scotland finished bottom of a winnable group.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<!-- INTERLUDE 1 -->
+<div class="interlude">
+  <p>By 1974, something had changed. Scotland had players now. <strong>Billy Bremner. Kenny Dalglish. Denis Law. Peter Lorimer. Jimmy Johnstone.</strong> The question was no longer whether Scotland could compete at a World Cup. The question was what the universe would do about it.</p>
+</div>
+
+<div class="section-rule"><span>1974</span></div>
+
+<!-- 1974 -->
+<div class="content-wrapper">
+<section class="campaign" id="1974">
+  <div class="campaign-header">
+    <p class="campaign-label">1974 &nbsp;/&nbsp; West Germany
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1974', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Unbeaten Team That Went Home</h2>
+    <p class="campaign-subtitle">The most statistically unjust elimination in World Cup history.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>Jimmy Johnstone had, some weeks before the squad departed for West Germany, been found drifting out to sea in a rowing boat at Largs having mislaid the oars. This is one of those facts that appears, at first glance, to be too perfectly Scottish to be true, and yet it is true, and it is worth dwelling on, because it tells you something about the gap between what Scotland could have been in the summer of 1974 and what the world allowed them to be.</p>
+
+      <p>Johnstone made the squad. He was, in his prime, perhaps the most gifted footballer Scotland had produced since the invention of the position. He dribbled as though the ball were attached to his boots by a length of string he alone could see. And he went to a World Cup as part of a Scotland squad that, on paper, was genuinely capable of causing damage. Bremner, the captain, willed things into happening through sheer force of personality. Dalglish was twenty-three and already understood the game at a frequency most players never reached. They left Hampden in front of a crowd of thousands who believed.</p>
+
+      <p>Scotland were drawn in a group with Brazil, Yugoslavia, and Zaire. Their Elo rating of 1810 made them second in the group behind Yugoslavia at 1870, with Brazil coming in at 1960 and Zaire, newly arrived on the world stage, at 1430. The expected points for Scotland were 3.24. They accumulated four. By any measure, Scotland overperformed.</p>
+
+      <p>They beat Zaire 2-0, which was the required result and nothing more. They drew Brazil 0-0 in a match that Billy Bremner described as the best Scotland had played in living memory, which tells you something about the quality of that Brazilian side and something else about how well Scotland contained them. They drew Yugoslavia 1-1. They were unbeaten.</p>
+
+      <div class="pullquote">"Scotland were the only unbeaten team in the tournament. West Germany, the eventual winners, lost to East Germany in the group stage. Holland, who reached the final, lost the final. Scotland lost to nobody. Scotland went home."</div>
+
+      <p>The mechanism of their elimination was goal difference. Scotland needed to beat Yugoslavia by three goals in the final game. They drew 1-1. The margin they needed had been borrowed by the match against Zaire, where Scotland's 2-0 victory was not enough, because Brazil had beaten Zaire 3-0 and Yugoslavia had beaten Zaire 9-0 and the arithmetic simply did not add up in Scotland's favour regardless of how the football had actually gone.</p>
+
+      <p>More than ten thousand people met them at the airport on their return. Billy Bremner was photographed clutching his head in his hands after the Yugoslavia game, the reality of what the goal difference meant having just arrived. The photograph is one of the most Scottish images ever taken, and it depicts not a failure but a man processing an injustice that had no adequate response.</p>
+
+      <p>The data is unambiguous. Scotland overperformed their expected points by 0.76. They outplayed their Elo rating. They were eliminated by a rule, not by a result. Every other team in that tournament had been beaten at least once. Scotland had not. They nonetheless caught the plane home first.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1974 &nbsp;/ Group &nbsp;2 &nbsp;/ West Germany</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td></tr>
+            <tr><td>Yugoslavia</td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td></tr>
+            <tr><td>Zaire</td><td>3</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>1960</td><td>4.32</td><td>4</td><td class="neut-delta">-0.32</td></tr>
+            <tr><td>Yugoslavia</td><td>1870</td><td>3.67</td><td>4</td><td class="pos-delta">+0.33</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1810</td><td>3.24</td><td>4</td><td class="pos-delta">+0.76</td></tr>
+            <tr><td>Zaire</td><td>1430</td><td>0.77</td><td>0</td><td class="neg-delta">-0.77</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip over">Overperformed</span>
+
+      <div class="key-finding">
+        <strong>The Key Fact</strong>
+        Scotland were the only unbeaten team in the 1974 tournament. They were eliminated on goal difference having accumulated the same points as the two teams who progressed above them.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div class="section-rule"><span>1978</span></div>
+
+<!-- 1978 -->
+<div class="content-wrapper">
+<section class="campaign" id="1978">
+  <div class="campaign-header">
+    <p class="campaign-label">1978 &nbsp;/&nbsp; Argentina
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1978', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">Peru Were the Anomaly. Not Scotland.</h2>
+    <p class="campaign-subtitle">Ally MacLeod, Teofilo Cubillas, Archie Gemmill, and the number that changes everything.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>Ally MacLeod was a man who believed. He believed in Scotland. He believed in the squad he had assembled. He believed, publicly and with the enthusiasm of a man who has not yet encountered the specific obstacle the universe has arranged for him, that Scotland could win the World Cup. The actual quote, often inflated in the retelling, was: "I honestly think that if Scotland play reasonable form at all, we will qualify and I think a medal of some sort will come." The myth became more than the man, as myths do, and it attached itself to an entire nation's sense of hope and tipped it, briefly, into something approaching delirium.</p>
+
+      <p>Thirty thousand people came to Hampden for the send-off. There was a novelty song in the charts. There was a bus around the stadium. There was, somewhere in the middle of it all, a football team who were about to encounter Teofilo Cubillas at the height of his powers, which is to say they were about to encounter one of the finest technical footballers South America had produced in a decade, on a day when he had decided to demonstrate exactly why that was true.</p>
+
+      <p>Cubillas scored twice against Scotland. The second was a free-kick struck with the outside of his right boot from twenty-five yards that flew into the top corner, changing direction twice in flight, a goal now regularly cited among the finest ever scored at a World Cup. Willie Johnston then failed a drugs test for a cold remedy and was sent home in disgrace. Scotland had lost 3-1 to Peru. The narrative was set.</p>
+
+      <div class="pullquote">"Peru's campaign delta in Argentina was plus 1.79. They were expected to get 3.21 points. They got five. The loss that Scotland carried home as their great humiliation was, statistically, one of the most anomalous results in the entire tournament."</div>
+
+      <p>But here is the number that dismantles the narrative. Peru, in that group, across their three games, performed to a delta of plus 1.79. They were expected, on the basis of their Elo rating going into the tournament, to accumulate 3.21 points. They accumulated five. Peru beating Scotland 3-1 was not Scotland having a bad day. It was Peru having the tournament of their lives, against everyone they played. Cubillas scored five goals in the group stage, including two against the Netherlands, who reached the final. Peru were an anomaly. Not Scotland.</p>
+
+      <p>And then came Gemmill. Against the Netherlands, with Scotland needing three goals to qualify and the odds stacked to the horizon, Archie Gemmill took the ball in the 68th minute and did something that will be replayed as long as football is played and footage exists to show it. He went through three Dutch defenders, dummied the fourth, and chipped the goalkeeper. 3-1. Scotland needed one more. They didn't get it. Rob Rensenbrink scored at the other end. Scotland went out. They drew their group, Scotland did, with the Netherlands, on points. They went out on goal difference. Again.</p>
+
+      <p>Scotland's actual delta in 1978 was minus 0.28. They were expected to accumulate 3.28 points. They got three. That is essentially as expected. That is a team performing to their level in a group where one opponent dramatically exceeded theirs. The humiliation of 1978 is largely a fiction constructed around a magnificent Peruvian anomaly and one extraordinary goal that arrived too late.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1978 &nbsp;/ Group &nbsp;4 &nbsp;/ Argentina</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Peru</td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td></tr>
+            <tr><td>Netherlands</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr><td>Iran</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Netherlands</td><td>1960</td><td>4.52</td><td>3</td><td class="neg-delta">-1.52</td></tr>
+            <tr><td>Peru</td><td>1790</td><td>3.21</td><td>5</td><td class="pos-delta">+1.79</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1800</td><td>3.28</td><td>3</td><td class="neut-delta">-0.28</td></tr>
+            <tr><td>Iran</td><td>1490</td><td>0.99</td><td>1</td><td class="neut-delta">+0.01</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip neutral">Essentially As Expected</span>
+
+      <div class="key-finding">
+        <strong>The Reframing</strong>
+        Peru's +1.79 delta was a tournament-wide anomaly. Scotland's loss to Peru was not a collapse. It was the inevitable result of meeting one of the most overperforming teams in World Cup group stage history.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div class="section-rule"><span>1982</span></div>
+
+<!-- 1982 -->
+<div class="content-wrapper">
+<section class="campaign" id="1982">
+  <div class="campaign-header">
+    <p class="campaign-label">1982 &nbsp;/&nbsp; Spain
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1982', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Toe-Poke and the Reply</h2>
+    <p class="campaign-subtitle">David Narey's goal. Jimmy Hill's two words. Four Brazilian responses in thirty-four minutes.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>In the eighteenth minute of Scotland's second group game in Malaga, against Brazil, David Narey received the ball at the edge of the area and struck it with the outside of his right foot in a manner that suggested he knew exactly what he was doing. The ball went into the top corner. Scotland led Brazil 1-0. The BBC studio, watching from London, contained Jimmy Hill.</p>
+
+      <p>"A toe-poke," Hill announced, with the confidence of a man who had decided that the most appropriate response to a Scottish player scoring against Brazil at a World Cup was to diminish it before the echo had finished. The phrase passed into Scottish football mythology not because of what it said about Narey's goal, which was magnificent, but because of what happened next.</p>
+
+      <p>Brazil replied four times in the next thirty-four minutes. Zico in the 33rd. Oscar in the 47th. Eder in the 63rd. Falcao in the 67th. Each goal more emphatic than the last, each one a kind of aesthetic argument against Jimmy Hill's original thesis. By the end it was 4-1 and the camera had found Hill again, whose expression suggested he had perhaps reconsidered the wisdom of his editorial timing. The goal was thereafter known, in Scotland, as "the goal Jimmy Hill replied to." It is one of the finest pieces of collective retroactive comedy in the nation's sporting history, and it contains a serious truth: the goal was not a toe-poke. It was a 25-yard strike into the top corner from a man who knew exactly where the goalkeeper was and struck the ball over him with the outside of his right foot. Narey was a composed, intelligent defender for Dundee United who played that shot as though he had rehearsed it, because at some level he had. Hill was wrong. Narey knew.</p>
+
+      <p>What the goal could not change was the architecture of the group. Scotland entered the tournament at 1820, behind Brazil at 2030 and the Soviet Union at 1870 but ahead of New Zealand at 1400. They beat New Zealand 5-2, lost to Brazil 1-4, and drew the Soviet Union 2-2 in the final game, needing a three-goal win to advance. The expected points were 3.17. Scotland got three. Delta: minus 0.17. The data says nothing happened here except the expected thing.</p>
+
+      <div class="pullquote">"Alan Hansen and Willie Miller both went for the same ball and both missed it, and the Soviet forward walked into an empty net, and Scotland drew 2-2 when they needed three goals, and that was that."</div>
+
+      <p>Graeme Souness, Kenny Dalglish, Joe Jordan all played in that tournament. It was not a weak Scotland squad. It was a Scotland squad in a group where the level above them was simply too high for the margin to close, and the data confirms this. They performed as expected. The level was not enough. Those are different problems with different remedies, and it is worth being clear about which was which.</p>
+
+      <p>1982 is, in the long accounting of Scotland's World Cup history, a campaign without injustice or excuse. They played to their rating, the rating was not sufficient, they came home. The toe-poke was a beautiful goal. Jimmy Hill was wrong. Both of these things can be true simultaneously, and are.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1982 &nbsp;/ Group &nbsp;6 &nbsp;/ Spain</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>3</td><td>3</td><td>0</td><td>0</td><td>6</td></tr>
+            <tr><td>Soviet Union</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr><td>New Zealand</td><td>3</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>2030</td><td>4.93</td><td>6</td><td class="pos-delta">+1.07</td></tr>
+            <tr><td>Soviet Union</td><td>1870</td><td>3.57</td><td>3</td><td class="neg-delta">-0.57</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1820</td><td>3.17</td><td>3</td><td class="neut-delta">-0.17</td></tr>
+            <tr><td>New Zealand</td><td>1400</td><td>0.33</td><td>0</td><td class="neg-delta">-0.33</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip neutral">As Expected</span>
+
+      <div class="key-finding">
+        <strong>Honest Verdict</strong>
+        Scotland performed to their level. Their level wasn't enough. A fair result. No injustice here, only the arithmetic of a group containing one of the great Brazil sides.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<!-- INTERLUDE 2 -->
+<div class="interlude">
+  <p>On 10 September 1985, in Cardiff, Scotland qualified for their fifth World Cup. At the final whistle, <strong>Jock Stein collapsed in the dugout and died.</strong> He was sixty-two. Alex Ferguson had to walk into a celebrating dressing room and tell them.</p>
+</div>
+
+<div class="section-rule"><span>1986</span></div>
+
+<!-- 1986 -->
+<div class="content-wrapper">
+<section class="campaign" id="1986">
+  <div class="campaign-header">
+    <p class="campaign-label">1986 &nbsp;/&nbsp; Mexico
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1986', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Tournament Played in Grief</h2>
+    <p class="campaign-subtitle">After Stein. Ferguson in the dugout. Denmark's impossible overperformance.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>Graeme Souness was standing outside the medical room at Ninian Park when Alex Ferguson arrived to find out what was happening. Souness was in tears. That told Ferguson what he needed to know. He walked into a dressing room full of players who had just qualified for a World Cup and he told them that Jock Stein had died. The photographs of that night show men in the particular posture of people receiving news they know they will carry for the rest of their lives.</p>
+
+      <p>The wreath from the players at the funeral read: "We will miss you, boss."</p>
+
+      <p>Ferguson took Scotland to Mexico. He took them to a group that, by the metrics, was the hardest group draw Scotland received in eight World Cup campaigns. Denmark were at 1880, West Germany at 1970. Scotland came in at 1780, Uruguay at 1740. The expected points were 2.47.</p>
+
+      <p>What the expected points could not have anticipated was what Denmark were about to do. Denmark's campaign delta in Mexico was plus 2.68, which is the highest overperformance of any team in any of Scotland's eight World Cup groups. They beat West Germany 2-0 in the group stage, which was not supposed to happen, and the consequence of that result was to make Scotland's already difficult group considerably more so. The group table Scotland played in was harder, in practice, than any reasonable reading of the four teams' ratings suggested it should have been.</p>
+
+      <div class="pullquote">"Denmark beat West Germany in Mexico. That sentence should be held in mind when assessing what happened to Scotland in that group. The gravity had been redistributed before Scotland had played a ball."</div>
+
+      <p>Scotland lost to Denmark 0-1, lost to West Germany 1-2, and drew Uruguay 0-0. They accumulated one point. The expected return was 2.47. The delta was minus 1.47, which registers as an underperformance, and it was. But the shape of the group had been bent by Danish overperformance, and the context of what Scotland were carrying into those games was the weight of a dead manager and the grief of men who had not been given adequate time to process it.</p>
+
+      <p>None of that is an excuse. But all of it is true. Ferguson, to his credit, never offered those factors as mitigation. He was not that kind of man. He understood that football is played regardless of what has happened beforehand, and that the measure of a team is whether it can set things aside and compete. Scotland in Mexico could not quite do that. Given what they had set aside, and what they had been asked to set aside, the honest response is not condemnation. It is something closer to understanding.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1986 &nbsp;/ Group &nbsp;E &nbsp;/ Mexico</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Denmark</td><td>3</td><td>3</td><td>0</td><td>0</td><td>6</td></tr>
+            <tr><td>West Germany</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr><td>Uruguay</td><td>3</td><td>0</td><td>2</td><td>1</td><td>2</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>West Germany</td><td>1970</td><td>4.12</td><td>3</td><td class="neg-delta">-1.12</td></tr>
+            <tr><td>Denmark</td><td>1880</td><td>3.32</td><td>6</td><td class="pos-delta">+2.68</td></tr>
+            <tr><td>Uruguay</td><td>1740</td><td>2.09</td><td>2</td><td class="neut-delta">-0.09</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1780</td><td>2.47</td><td>1</td><td class="neg-delta">-1.47</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip under">Underperformed</span>
+
+      <div class="key-finding">
+        <strong>Mitigating Factor</strong>
+        Denmark's +2.68 delta was the highest overperformance of any team in Scotland's eight World Cup groups. The group was harder in practice than the Elo ratings suggested it should be. Jock Stein had died eight months earlier.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div class="section-rule"><span>1990</span></div>
+
+<!-- 1990 -->
+<div class="content-wrapper">
+<section class="campaign" id="1990">
+  <div class="campaign-header">
+    <p class="campaign-label">1990 &nbsp;/&nbsp; Italy
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1990', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">The Goalkeeper Who Wouldn't Concede</h2>
+    <p class="campaign-subtitle">Luis Gabelo Conejo, Costa Rica, and the single biggest overperformance in Scotland's World Cup history.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>Andy Roxburgh, in the week before Scotland played Costa Rica in Genoa, told a press conference that kick-off was "at a Costa Rican kind of time." It was an attempt to lower expectations, to suggest that whatever happened in that first game, conditions had been arranged in favour of the opposition. It was not a remark that aged well. It was not a remark that aged at all.</p>
+
+      <p>Scotland had nineteen shots to Costa Rica's four. Luis Gabelo Conejo, the Costa Rica goalkeeper, was a man briefly granted the particular superpower of being completely unbeatable. Juan Cayasso scored the only goal. Scotland lost 0-1. The following morning, the debate in Scotland was about whether this was the worst result in the national team's history, and various candidates were advanced and argued over with the kind of energy usually reserved for more important matters.</p>
+
+      <p>And then Costa Rica beat Sweden. And then Costa Rica held Brazil. And then the data, when it was eventually assembled with the benefit of sufficient distance, told a story that the morning-after arguments had not considered.</p>
+
+      <p>Costa Rica's campaign delta was plus 2.48. They were expected, on the basis of their Elo rating, to accumulate 1.52 points in that group. They accumulated four. That delta of plus 2.48 is the single largest overperformance of any team across all eight of Scotland's World Cup groups. More than Peru in 1978. More than Denmark in 1986. Costa Rica in 1990 were not merely having a good tournament. They were producing one of the most statistically freakish three-week performances in the competition's history, against all comers, including Brazil, who reached the quarter-finals.</p>
+
+      <div class="pullquote">"Sweden's delta in Italy was minus 2.83. Strong underachieve. The two teams immediately above and below Scotland in the group were, simultaneously, having the best and worst tournaments of any sides in Scotland's World Cup history. Scotland were in a group that bore almost no resemblance to what the underlying quality of the four teams should have produced."</div>
+
+      <p>Sweden's delta in the same group was minus 2.83, a strong underachieve, the worst performance by a team in any of Scotland's eight groups. The team that Scotland beat in their second game, 2-1, to give themselves a chance of advancing, were simultaneously having one of the worst tournaments any team in Scotland's World Cup history had managed. The group was chaos. Not Scottish chaos. Universal chaos, arranged with particular cruelty.</p>
+
+      <p>Scotland lost to Brazil 0-1 in the final game, needing a result that the group's peculiar mathematics had made almost irrelevant. Costa Rica had already done the damage. Scotland's delta for the campaign was minus 0.98, which registers as underperformance, and it was. But the honest account of Italy 1990 requires acknowledging that Scotland were undone by the single most anomalous team in the history of their World Cup campaigns. That is not consolation. It is context.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1990 &nbsp;/ Group &nbsp;C &nbsp;/ Italy</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>3</td><td>3</td><td>0</td><td>0</td><td>6</td></tr>
+            <tr><td>Costa Rica</td><td>3</td><td>2</td><td>0</td><td>1</td><td>4</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>1</td><td>0</td><td>2</td><td>2</td></tr>
+            <tr><td>Sweden</td><td>3</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>1990</td><td>4.64</td><td>6</td><td class="pos-delta">+1.36</td></tr>
+            <tr><td>Sweden</td><td>1750</td><td>2.83</td><td>0</td><td class="neg-delta">-2.83</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1770</td><td>2.98</td><td>2</td><td class="neg-delta">-0.98</td></tr>
+            <tr><td>Costa Rica</td><td>1580</td><td>1.52</td><td>4</td><td class="pos-delta">+2.48</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip under">Underperformed</span>
+
+      <div class="key-finding">
+        <strong>Double Anomaly</strong>
+        Costa Rica: +2.48 delta (highest in Scotland's World Cup history). Sweden: -2.83 delta (lowest in Scotland's World Cup history). Both happened in the same group.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<div class="section-rule"><span>1998</span></div>
+
+<!-- 1998 -->
+<div class="content-wrapper">
+<section class="campaign" id="1998">
+  <div class="campaign-header">
+    <p class="campaign-label">1998 &nbsp;/&nbsp; France
+      <button class="campaign-anchor-btn" onclick="copyCampaignLink('1998', this)" title="Copy link to this section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+    </p>
+    <h2 class="campaign-title">Saint-Etienne. Then Silence.</h2>
+    <p class="campaign-subtitle">No mitigating context. The worst campaign in the data. Twenty-eight years and counting.</p>
+  </div>
+
+  <div class="campaign-body">
+    <div class="campaign-prose">
+      <p>The opening game against Brazil, at the Stade de France in Saint-Denis, was the kind of occasion Scottish football had been building towards for four years, and it began, almost against all expectation, with the suggestion that this might be different. John Collins scored from the penalty spot. 1-1. For a few minutes, in front of a full house and the watching world, Scotland were drawing Brazil at a World Cup.</p>
+
+      <p>Tom Boyd then turned the ball into his own net. Brazil won 2-1. Scotland's campaign delta for 1998 is minus 2.89, the worst figure in the entire dataset across eight tournaments. There are no contextual asterisks to place alongside it. There is no opposing team whose anomalous overperformance distorts the picture. There is no administrative catastrophe in the background, no resigned manager, no absent genius. There is just a Scotland team that was expected to accumulate 3.89 points and accumulated one, because they were poor, and the data does not offer comfortable alternatives to that word.</p>
+
+      <div class="pullquote">"The 3-0 loss to Morocco was the result that ended it. It is the one Scotland result in eight World Cups that the data cannot surround with context and cannot explain with external factors. It was a failure."</div>
+
+      <p>The draw against Norway yielded a point that temporarily kept hope alive. Then Morocco. 3-0. Craig Brown's squad, assembled with diligence and care but lacking the concentrated quality of the sides that had preceded it, was simply not equipped for a group that contained Brazil and, as it turned out, Morocco, who were considerably better than Scotland on the day that mattered most.</p>
+
+      <p>Scotland's Elo rating going into France 1998 was 1810, which made them the second-strongest team in a group containing Norway at 1780 and Morocco at 1700, with only Brazil at 2050 ranked above them. They should, on paper, have been competitive. They were not. The 28-year wait that followed was not a continuation of a pattern of bad luck or anomalous opponents. It was the consequence of a performance that the data, without pleasure and without ceremony, marks as the worst in the country's World Cup history.</p>
+
+      <p>There is a kind of respect in saying that clearly. The analysis that precedes and follows these paragraphs is designed to offer honest recontextualisation where honest recontextualisation is warranted. It is not designed to construct a hall of mirrors in which Scotland never did anything wrong. They did things wrong in France. Badly wrong. That is the honest account, and it ends here, with the bus home, and the long years that stretched out from Saint-Etienne.</p>
+    </div>
+
+    <aside class="data-panel">
+      <p class="panel-label">1998 &nbsp;/ Group &nbsp;A &nbsp;/ France</p>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Group Results</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td></tr>
+            <tr><td>Norway</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td></tr>
+            <tr><td>Morocco</td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <p class="panel-section-title">Expected vs Actual Points</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th><th>Exp</th><th>Act</th><th>Delta</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>2050</td><td>5.14</td><td>6</td><td class="pos-delta">+0.86</td></tr>
+            <tr><td>Norway</td><td>1780</td><td>3.12</td><td>4</td><td class="pos-delta">+0.88</td></tr>
+            <tr><td>Morocco</td><td>1700</td><td>2.85</td><td>4</td><td class="pos-delta">+1.15</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1810</td><td>3.89</td><td>1</td><td class="neg-delta">-2.89</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="verdict-chip strong-under">Strong Underperform</span>
+
+      <div class="key-finding">
+        <strong>Honest Verdict</strong>
+        Delta of -2.89 is the worst figure across all eight campaigns. No mitigating anomalies. Scotland underperformed significantly in a group they were expected to compete in. The 28-year absence followed.
+      </div>
+    </aside>
+  </div>
+</section>
+</div>
+
+<!-- BRIDGE TO 2026 -->
+<div class="interlude">
+  <p>Scotland qualified for 2026 through a playoff. They will play in a tournament with 48 teams, 12 groups of four. The format that punished Scotland for <strong>being in hard groups for fifty years</strong> has finally changed. The eight best third-place teams advance. The data says Scotland are expected to be the second-best third-place team in the tournament.</p>
+</div>
+
+<!-- 2026 -->
+<section class="finale" id="2026">
+  <div class="finale-header">
+    <p class="campaign-label">2026 &nbsp;/&nbsp; USA, Canada &amp; Mexico</p>
+    <h2 class="campaign-title" style="font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.1; color: var(--ink); margin-bottom: 0.5rem;">The Format Finally Changed</h2>
+    <p class="campaign-subtitle" style="font-family: var(--display); font-style: italic; color: var(--ink-muted); font-size: 1.05rem;">Eight campaigns. Seventy-two years. One number that makes 2026 different from all of them.</p>
+  </div>
+
+  <div class="finale-grid">
+    <div class="finale-prose">
+      <p>Scotland are in Group C at the 2026 World Cup, with Brazil, Morocco, and Haiti. Their Elo rating is 1810. Brazil come in at 1979, Morocco at 1870. Haiti are at 1450. It is a hard group. It is the kind of group Scotland have been landing in for seventy years, facing opponents who are better and being asked to find the margins that make the difference. Nothing about that has changed.</p>
+
+      <p>What has changed is the tournament itself.</p>
+
+      <p>From 1954 to 1998, Scotland played in World Cups with 16 or 24 teams and group formats where finishing third meant catching the earliest available flight home. The system offered no tolerance for hard groups, no mercy for the misfortune of being drawn alongside the best teams in the world, no acknowledgement that the difference between going home from the group stage and advancing through it could be entirely a function of the draw rather than the quality of the team. Scotland finished third in 1974 and went home. They would have gone home in identical circumstances in 1978, 1982, 1990. The format punished them, specifically, for being good enough to be in hard groups but not quite good enough to win them.</p>
+
+      <p>The 2026 format has 48 teams in 12 groups of four. The top two from each group advance automatically. The eight best third-place finishers also advance. There are sixteen third-place spots. Eight go through. The question is not just whether Scotland can finish third in their group but whether, if they do, they finish third well enough to be among the eight best third-place teams in the tournament.</p>
+
+      <div class="finale-prose pullquote">The model projects Scotland's expected points total in Group C at 4.46. Running the same Elo model across all 12 groups, ranking every third-place expected points total, Scotland rank second out of twelve.</div>
+
+      <p>The cutoff for the eighth qualifying third-place spot belongs to Australia in Group D, at 3.34 expected points. Scotland's cushion above that cutoff is 1.12 points. That is not a whisker. That is not a marginal edge that dissolves under pressure. It is a meaningful gap, constructed from the underlying quality of the teams involved, and it says something important about how the 2026 format relates to Scotland's specific position in the world game.</p>
+
+      <p>In 1974, Scotland were the only unbeaten team in the tournament and finished third in their group and went home. In 2026, under the rules as written, that version of Scotland would have advanced to the knockout stage. The format that spent fifty years arranging Scotland's elimination by circumstance rather than performance has been replaced with one that accommodates the third-place finish that is, for a team of Scotland's quality, not a failure but a reasonable outcome.</p>
+
+      <p>None of this is a guarantee. Brazil and Morocco are both excellent football teams, and the gap between expected points and actual points is, as the history above demonstrates in some detail, capable of being very large indeed. Scotland could underperform in 2026 as they underperformed in 1958 and 1998. They could encounter the Conejo-shaped anomaly, the Cubillas free-kick, the Gemmill goal that arrives too late. Football is not a spreadsheet, and Elo ratings are not scorelines.</p>
+
+      <p>But the arithmetic of hope has genuinely shifted. For the first time in the seventy-two years Scotland have been attending World Cups, the structure of the tournament rewards the kind of football nation they actually are: good enough to compete hard in a difficult group, likely to accumulate points against the weaker opponent, capable of pushing the stronger ones, positioned well enough in the global hierarchy to be competitive without being elite. That description fits every version of Scotland that has attended a World Cup. Only now does the format agree.</p>
+
+      <p>Scotland didn't fail at eight World Cups. They were eliminated at eight World Cups. That is a different thing entirely. And now the tournament has, belatedly, made room for the difference.</p>
+    </div>
+
+    <aside class="rankings-panel">
+      <p class="panel-label">2026 &nbsp;/ Third-Place Expected Points &nbsp;/ All 12 Groups</p>
+
+      <div style="margin-bottom: 1rem;">
+        <p class="panel-section-title">Ranking of 3rd-Place Teams</p>
+        <table class="rankings-table">
+          <thead>
+            <tr><th>#</th><th>Group</th><th>Team</th><th>Exp Pts</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank-num">1</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">A</td>
+              <td>Czechia</td>
+              <td>4.74</td>
+            </tr>
+            <tr class="scotland-row">
+              <td><span class="rank-num" style="color:var(--saltire-mid)">2</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">C</td>
+              <td>Scotland</td>
+              <td>4.46</td>
+            </tr>
+            <tr>
+              <td><span class="rank-num">3</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">B</td>
+              <td>Bosnia</td>
+              <td>4.33</td>
+            </tr>
+            <tr>
+              <td><span class="rank-num">4</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">I</td>
+              <td>Senegal</td>
+              <td>4.32</td>
+            </tr>
+            <tr>
+              <td><span class="rank-num">5</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">F</td>
+              <td>Sweden</td>
+              <td>4.17</td>
+            </tr>
+            <tr>
+              <td><span class="rank-num">6</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">G</td>
+              <td>Egypt</td>
+              <td>4.02</td>
+            </tr>
+            <tr>
+              <td><span class="rank-num">7</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">E</td>
+              <td>Ivory Coast</td>
+              <td>3.87</td>
+            </tr>
+            <tr class="cutoff-row">
+              <td><span class="rank-num">8</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">D</td>
+              <td>Australia</td>
+              <td>3.34</td>
+            </tr>
+            <tr class="eliminated-row">
+              <td><span class="rank-num">9</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">J</td>
+              <td>Algeria</td>
+              <td>3.22</td>
+            </tr>
+            <tr class="eliminated-row">
+              <td><span class="rank-num">10</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">L</td>
+              <td>Ghana</td>
+              <td>2.46</td>
+            </tr>
+            <tr class="eliminated-row">
+              <td><span class="rank-num">11</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">K</td>
+              <td>Uzbekistan</td>
+              <td>2.21</td>
+            </tr>
+            <tr class="eliminated-row">
+              <td><span class="rank-num">12</span></td>
+              <td style="font-family:var(--mono);font-size:0.6rem">H</td>
+              <td>Saudi Arabia</td>
+              <td>2.11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-finding">
+        <strong>Scotland's Position</strong>
+        Projected 4.46 expected points. 2nd of 12 third-place teams. Cushion above the cutoff (Australia, 3.34): 1.12 points. Under 2026 rules, Scotland are expected to advance as one of the eight best third-place finishers.
+      </div>
+
+      <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule);">
+        <p class="panel-section-title">Scotland's Group</p>
+        <table class="data-table">
+          <thead>
+            <tr><th>Team</th><th>Elo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Brazil</td><td>1979</td></tr>
+            <tr><td>Morocco</td><td>1870</td></tr>
+            <tr class="scotland-row"><td>Scotland</td><td>1810</td></tr>
+            <tr><td>Haiti</td><td>1450</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- CODA -->
+<div class="coda">
+  <p>Billy Bremner clutched his head in his hands at the final whistle in Dortmund and the photograph captured something that had no adequate description: a man who had done everything right watching the mathematics do everything wrong.</p>
+
+  <p>Archie Gemmill took three Dutch defenders to pieces in Mendoza and it was the most beautiful, futile thing Scottish football has ever produced: a goal that arrived too late to matter and has been replayed ever since as though repetition might eventually change the outcome.</p>
+
+  <p>Luis Gabelo Conejo saved nineteen shots with the supernatural conviction of a man briefly exempted from the normal rules, and Scotland flew home from Italy having been undone not by inadequacy but by a statistical freakishness so complete it will likely not be seen again.</p>
+
+  <p>The data does not transform defeat into victory. It does not retroactively change the goal differences or rewrite the draws. What it does is insist on accuracy: on the difference between failure and elimination, between a team that was not good enough and a team that was good enough but ran into something it could not have anticipated or prevented.</p>
+
+  <p class="final-line">Scotland return to the World Cup in 2026. The format, for the first time in seventy-two years, is on their side. It is not a guarantee. It is not a coronation. It is, at last, a fair fight.</p>
+</div>
+
+  <div class="coda-share">
+    <span class="coda-share-label">Share this piece</span>
+    <button class="share-btn copy-btn" onclick="copyLink(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      Copy link
+    </button>
+    <a class="share-btn" href="#" onclick="shareTwitter(event)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.836L1.254 2.25H8.08l4.259 5.63 5.905-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Post on X
+    </a>
+    <a class="share-btn" href="#" onclick="shareWhatsApp(event)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <a class="share-btn" href="#" onclick="shareFacebook(event)">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Facebook
+    </a>
+  </div>
+</div>
+
+<!-- AUTHOR -->
+<div class="author-block">
+  <div class="author-inner">
+    <div class="author-avatar" aria-hidden="true">CK</div>
+    <div class="author-text">
+      <p class="author-label">About the author</p>
+      <p class="author-name"><a href="https://www.theunanswered.co.uk">Chris Kelly</a></p>
+      <p class="author-bio">Chris Kelly is a Fractional CPO and CTO for founder-led businesses, and the founder of <a href="https://www.theunanswered.co.uk">The Unanswered</a>. Alongside the client work, he runs a series of sandbox projects that apply the same analytical methodology to questions with nothing commercial at stake. This piece is one of them. He grew up on the stories of glorious failure and the mythology of the plucky underdog, which is to say he grew up Scottish. He was six years old when Juan Cayasso scored against Scotland in Genoa in 1990, and he still remembers the backheel. He was fourteen when Scotland were given the afternoon off school to watch the opening game of France 98 against Brazil, and he remembers that too, though the feelings attached to it are of a different kind entirely. He has been trying to make sense of both ever since.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>A sandbox project by <a href="https://www.theunanswered.co.uk">The Unanswered</a> &nbsp;&middot;&nbsp; Elo ratings sourced from historical club football databases &nbsp;&middot;&nbsp; All points pre-1994 calculated on 2/1/0 basis</p>
+  <p>Scotland / World Cup / 1954&ndash;2026</p>
+</footer>
+
+<!-- SHARE TOAST -->
+<div class="share-toast" id="shareToast">Link copied</div>
+
+<script>
+  const PAGE_URL  = 'https://scotlandworldcup.theunanswered.co.uk/';
+  const PAGE_TITLE = 'Unbeaten, Unlucky, Underestimated — Scotland at the World Cup';
+  const PAGE_TEXT  = 'Scotland didn\u2019t fail at eight World Cups. They were eliminated at eight World Cups. That is a different thing entirely.';
+
+  /* Year nav active state */
+  (function() {
+    const years = ['1954','1958','1974','1978','1982','1986','1990','1998','2026'];
+    const navLinks = {};
+    years.forEach(y => {
+      const a = document.querySelector('.year-nav a[href="#' + y + '"]');
+      if (a) navLinks[y] = a;
+    });
+
+    function updateActive() {
+      let current = null;
+      years.forEach(y => {
+        const el = document.getElementById(y);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 130) current = y;
+      });
+      Object.keys(navLinks).forEach(y => {
+        navLinks[y].classList.toggle('active', y === current);
+      });
+      if (current && navLinks[current]) {
+        navLinks[current].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  })();
+
+  function showToast(msg) {
+    const t = document.getElementById('shareToast');
+    t.textContent = msg || 'Link copied';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function copyLink(btn) {
+    navigator.clipboard.writeText(PAGE_URL).then(() => {
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = btn.innerHTML.replace(/Copy link|Copied/, 'Copied');
+        setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 2000);
+      }
+      showToast('Link copied to clipboard');
+    }).catch(() => {
+      // Fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = PAGE_URL;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Link copied to clipboard');
+    });
+  }
+
+  function shareTwitter(e) {
+    e.preventDefault();
+    const url = 'https://twitter.com/intent/tweet?text=' +
+      encodeURIComponent(PAGE_TEXT) + '&url=' + encodeURIComponent(PAGE_URL);
+    window.open(url, '_blank', 'width=560,height=420,noopener');
+  }
+
+  function shareWhatsApp(e) {
+    e.preventDefault();
+    const url = 'https://wa.me/?text=' +
+      encodeURIComponent(PAGE_TEXT + ' ' + PAGE_URL);
+    window.open(url, '_blank', 'noopener');
+  }
+
+  function shareFacebook(e) {
+    e.preventDefault();
+    const url = 'https://www.facebook.com/sharer/sharer.php?u=' +
+      encodeURIComponent(PAGE_URL);
+    window.open(url, '_blank', 'width=560,height=420,noopener');
+  }
+
+  function triggerShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: PAGE_TITLE,
+        text:  PAGE_TEXT,
+        url:   PAGE_URL
+      }).catch(() => {});
+    } else {
+      copyLink(null);
+    }
+  }
+
+  function copyCampaignLink(year, btn) {
+    const url = PAGE_URL + '#' + year;
+    navigator.clipboard.writeText(url).then(() => {
+      btn.classList.add('copied');
+      btn.title = 'Copied!';
+      setTimeout(() => { btn.classList.remove('copied'); btn.title = 'Copy link to this section'; }, 2000);
+      showToast(year + ' link copied');
+    }).catch(() => {
+      showToast('Link: ' + url);
+    });
+  }
+</script>
+
+</body>
+</html>

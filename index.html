@@ -726,6 +726,68 @@
   }
 
   /* =============================================
+     ELO TOOLTIP
+  ============================================= */
+  .elo-term {
+    border-bottom: 1px dotted var(--saltire);
+    cursor: help;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .elo-term .elo-tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--saltire);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    padding: 0.5rem 0.8rem;
+    width: 220px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 500;
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* Arrow */
+  .elo-term .elo-tip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--saltire);
+  }
+
+  .elo-term:hover .elo-tip,
+  .elo-term:focus .elo-tip,
+  .elo-term.tip-open .elo-tip {
+    opacity: 1;
+  }
+
+  /* Nudge tooltip if it would overflow left edge */
+  @media (max-width: 480px) {
+    .elo-term .elo-tip {
+      left: 0;
+      transform: none;
+      width: 200px;
+    }
+    .elo-term .elo-tip::after {
+      left: 1.5rem;
+      transform: none;
+    }
+  }
+
+  /* =============================================
      YEAR NAVIGATION
   ============================================= */
   .year-nav {
@@ -1051,7 +1113,7 @@
 
   <p>What follows is an attempt to tell that different tale. It uses numbers, because numbers don't lie even when they inconvenience you. It uses anecdotes, because history without texture is just a ledger. And it moves chronologically through all eight campaigns, from the farce of Basle in 1954 to the quiet devastation of Saint-Etienne in 1998, in search of an honest account. Not a consoling one. Not a triumphalist one. An honest one.</p>
 
-  <p>The methodology is straightforward. Before each group game, both teams had an Elo rating reflecting their historical form and results. From those ratings we can calculate the expected outcome of each match and therefore the expected points each team should accumulate across a group. The difference between expected and actual tells you whether a team punched above their weight, performed to level, or underachieved. One note on consistency: tournaments before 1994 awarded two points for a win rather than three, so all pre-1994 figures here use that original 2/1/0 system rather than the modern 3/1/0, ensuring the comparisons across eras are measuring the same thing. It doesn't excuse bad football. It contextualises it. There is a difference between those two things, and Scotland's history depends on understanding it.</p>
+  <p>The methodology is straightforward. Before each group game, both teams had an <span class="elo-term" tabindex="0" onclick="this.classList.toggle('tip-open')">Elo rating<span class="elo-tip">A numerical measure of team strength based on historical results, updated after every match. Higher is stronger.</span></span> reflecting their historical form and results. From those ratings we can calculate the expected outcome of each match and therefore the expected points each team should accumulate across a group. The difference between expected and actual tells you whether a team punched above their weight, performed to level, or underachieved. One note on consistency: tournaments before 1994 awarded two points for a win rather than three, so all pre-1994 figures here use that original 2/1/0 system rather than the modern 3/1/0, ensuring the comparisons across eras are measuring the same thing. It doesn't excuse bad football. It contextualises it. There is a difference between those two things, and Scotland's history depends on understanding it.</p>
 </section>
 
 <div class="section-rule"><span>1954</span></div>
@@ -1230,7 +1292,7 @@
 
       <p>Johnstone made the squad. He was, in his prime, perhaps the most gifted footballer Scotland had produced since the invention of the position. He dribbled as though the ball were attached to his boots by a length of string he alone could see. And he went to a World Cup as part of a Scotland squad that, on paper, was genuinely capable of causing damage. Bremner, the captain, willed things into happening through sheer force of personality. Dalglish was twenty-three and already understood the game at a frequency most players never reached. They left Hampden in front of a crowd of thousands who believed.</p>
 
-      <p>Scotland were drawn in a group with Brazil, Yugoslavia, and Zaire. Their Elo rating of 1810 made them third in the group behind Yugoslavia at 1870, with Brazil coming in at 1960 and Zaire, newly arrived on the world stage, at 1430. The expected points for Scotland were 3.24. They accumulated four. By any measure, Scotland overperformed.</p>
+      <p>Scotland were drawn in a group with Brazil, Yugoslavia, and Zaire. Their Elo rating of 1810 made them third in the group behind Brazil at 1960 and Yugoslavia at 1870, with Zaire, newly arrived on the world stage, at 1430. The expected points for Scotland were 3.24. They accumulated four. By any measure, Scotland overperformed.</p>
 
       <p>They beat Zaire 2-0, which was the required result and nothing more. They drew Brazil 0-0 in a match that Billy Bremner described as the best Scotland had played in living memory, which tells you something about the quality of that Brazilian side and something else about how well Scotland contained them. They drew Yugoslavia 1-1. They were unbeaten.</p>
 
